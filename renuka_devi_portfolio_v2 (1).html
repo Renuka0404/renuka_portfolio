@@ -1,0 +1,443 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Fraunces:ital,wght@0,400;0,700;1,400&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .pf {
+    font-family: 'Sora', sans-serif;
+    color: var(--color-text-primary);
+    max-width: 680px;
+    padding-bottom: 3rem;
+  }
+
+  .hero {
+    border-radius: var(--border-radius-lg);
+    background: #0d1117;
+    padding: 2.5rem 2rem 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 1.25rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .avatar {
+    width: 76px; height: 76px;
+    border-radius: 50%;
+    background: conic-gradient(from 180deg, #7c3aed, #2563eb, #06b6d4, #7c3aed);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .hero-name {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .hero-role {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7c3aed;
+    background: rgba(124,58,237,0.12);
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 0.5px solid rgba(124,58,237,0.3);
+  }
+
+  .hero-objective {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.65);
+    border-left: 2px solid #7c3aed;
+    padding-left: 14px;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cpill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.07);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .cpill i { font-size: 13px; color: #7c3aed; }
+
+  .section { margin-bottom: 1.25rem; }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.85rem;
+  }
+
+  .sec-head i {
+    font-size: 15px;
+    color: #7c3aed;
+  }
+
+  .sec-label {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  .sec-line {
+    flex: 1;
+    height: 0.5px;
+    background: var(--color-border-tertiary);
+  }
+
+  .card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 8px;
+  }
+
+  .edu-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 6px;
+  }
+
+  .edu-school {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 2px;
+  }
+
+  .edu-degree {
+    font-size: 12.5px;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge-purple {
+    background: rgba(124,58,237,0.1);
+    color: #7c3aed;
+    border: 0.5px solid rgba(124,58,237,0.25);
+  }
+
+  .badge-green {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 0.5px solid #a7f3d0;
+  }
+
+  .cgpa {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #ecfdf5;
+    color: #065f46;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-top: 5px;
+  }
+
+  .cgpa i { font-size: 12px; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+  }
+
+  .skill-chip {
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--color-text-primary);
+  }
+
+  .skill-chip i { font-size: 15px; color: #7c3aed; }
+
+  .strength-chip {
+    background: rgba(124,58,237,0.06);
+    border: 0.5px solid rgba(124,58,237,0.2);
+    border-radius: var(--border-radius-md);
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--color-text-primary);
+  }
+
+  .strength-chip i { font-size: 15px; color: #7c3aed; }
+
+  .cert-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .cert-row:last-child { border-bottom: none; }
+
+  .cert-dot {
+    width: 36px; height: 36px;
+    border-radius: var(--border-radius-md);
+    background: rgba(124,58,237,0.1);
+    border: 0.5px solid rgba(124,58,237,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cert-dot i { font-size: 17px; color: #7c3aed; }
+
+  .cert-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 1px;
+  }
+
+  .cert-sub {
+    font-size: 11.5px;
+    color: var(--color-text-secondary);
+  }
+
+  .ach-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    font-size: 13.5px;
+    color: var(--color-text-primary);
+    line-height: 1.55;
+  }
+
+  .ach-item:last-child { border-bottom: none; }
+
+  .ach-item i { color: #7c3aed; font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  .lang-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .lang-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: var(--color-text-primary);
+  }
+
+  .lang-pill i { font-size: 14px; color: #7c3aed; }
+
+  .decl {
+    font-size: 12.5px;
+    color: var(--color-text-secondary);
+    font-style: italic;
+    line-height: 1.65;
+  }
+
+  .decl-meta {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .decl-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .decl-meta i { font-size: 13px; color: #7c3aed; }
+</style>
+
+<div class="pf" role="main">
+  <h2 class="sr-only">Renuka Devi — AI & Data Science Portfolio</h2>
+
+  <div class="hero">
+    <div class="hero-grid">
+      <div class="avatar">RD</div>
+      <div>
+        <div class="hero-name">Renuka Devi</div>
+        <div class="hero-role">AI &amp; Data Science Student</div>
+      </div>
+    </div>
+    <p class="hero-objective">Motivated and enthusiastic student seeking opportunities to apply machine learning, data analysis, and programming skills to solve real-world problems while continuously enhancing technical expertise and contributing to organizational growth.</p>
+    <div class="contact-row">
+      <div class="cpill"><i class="ti ti-map-pin" aria-hidden="true"></i>Cuddalore, Tamil Nadu</div>
+      <div class="cpill"><i class="ti ti-phone" aria-hidden="true"></i>XXXXX73313</div>
+      <div class="cpill"><i class="ti ti-mail" aria-hidden="true"></i>renukasakthi@gmail.com</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <i class="ti ti-school" aria-hidden="true"></i>
+      <span class="sec-label">Education</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="card">
+      <div class="edu-top">
+        <div>
+          <div class="edu-school">KCET</div>
+          <div class="edu-degree">B.Tech — Artificial Intelligence &amp; Data Science<br>2024 – 2028</div>
+          <div class="cgpa"><i class="ti ti-award" aria-hidden="true"></i>CGPA: 8.39 / 10</div>
+        </div>
+        <div class="badge badge-purple">In Progress</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <i class="ti ti-code" aria-hidden="true"></i>
+      <span class="sec-label">Technical Skills</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-chip"><i class="ti ti-brand-python" aria-hidden="true"></i>Python</div>
+      <div class="skill-chip"><i class="ti ti-brain" aria-hidden="true"></i>Machine learning</div>
+      <div class="skill-chip"><i class="ti ti-binary-tree" aria-hidden="true"></i>Data structures</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <i class="ti ti-bolt" aria-hidden="true"></i>
+      <span class="sec-label">Strengths</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="strength-chip"><i class="ti ti-puzzle" aria-hidden="true"></i>Problem solving</div>
+      <div class="strength-chip"><i class="ti ti-eye" aria-hidden="true"></i>Analytical thinking</div>
+      <div class="strength-chip"><i class="ti ti-users" aria-hidden="true"></i>Teamwork</div>
+      <div class="strength-chip"><i class="ti ti-rocket" aria-hidden="true"></i>Quick learning</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <i class="ti ti-certificate" aria-hidden="true"></i>
+      <span class="sec-label">Certifications</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="card">
+      <div class="cert-row">
+        <div class="cert-dot"><i class="ti ti-certificate" aria-hidden="true"></i></div>
+        <div>
+          <div class="cert-name">Machine Learning with Python</div>
+          <div class="cert-sub">CSC Certification</div>
+        </div>
+        <div style="margin-left:auto"><div class="badge badge-green">Certified</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <i class="ti ti-trophy" aria-hidden="true"></i>
+      <span class="sec-label">Achievements</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="card">
+      <div class="ach-item">
+        <i class="ti ti-medal" aria-hidden="true"></i>
+        Participated in coding competitions and technical events
+      </div>
+      <div class="ach-item">
+        <i class="ti ti-book" aria-hidden="true"></i>
+        Actively engaged in learning AI and Data Science concepts
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <i class="ti ti-language" aria-hidden="true"></i>
+      <span class="sec-label">Languages</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="lang-row">
+      <div class="lang-pill"><i class="ti ti-language" aria-hidden="true"></i>English</div>
+      <div class="lang-pill"><i class="ti ti-language" aria-hidden="true"></i>Tamil</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <i class="ti ti-file-check" aria-hidden="true"></i>
+      <span class="sec-label">Declaration</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="card">
+      <p class="decl">I hereby declare that the information furnished above is true and correct to the best of my knowledge and belief.</p>
+      <div class="decl-meta">
+        <span><i class="ti ti-map-pin" aria-hidden="true"></i>Place: Cuddalore</span>
+        <span><i class="ti ti-calendar" aria-hidden="true"></i>Date: 08/06/2026</span>
+        <span><i class="ti ti-signature" aria-hidden="true"></i>Renuka Devi</span>
+      </div>
+    </div>
+  </div>
+</div>
